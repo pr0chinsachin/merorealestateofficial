@@ -10,6 +10,7 @@ import SERVER_URL from "../../../urlConfig/serverUrl";
 import styles from "./profile.module.css";
 
 interface AgentData {
+  id: string;
   agentName: string;
   designation?: string | null;
   address?: string | null;
@@ -63,16 +64,13 @@ function Profile({ id }: { id: string }) {
 
     async function loadProfile() {
       try {
-        const query = new URLSearchParams({ id });
-        const response = await fetch(`${BASE_URL}/Agent/UpdateAgents?${query}`, {
+        const response = await fetch(`${BASE_URL}/Agent/AgentsList`, {
           signal: controller.signal,
         });
-        if (response.status === 404) {
-          setState({ status: "unavailable" });
-          return;
-        }
-        if (!response.ok) throw new Error("Unable to load agent");
-        const agent: AgentData | null = await response.json();
+        if (!response.ok) throw new Error("Unable to load agents");
+        const agents: AgentData[] = await response.json();
+        if (controller.signal.aborted) return;
+        const agent = agents.find((item) => item.id === id);
         setState(agent?.agentName?.trim() && agent.status && !agent.deleted
           ? { status: "ready", agent }
           : { status: "unavailable" });
