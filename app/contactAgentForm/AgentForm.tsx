@@ -47,6 +47,7 @@ interface ProductAddressData {
 interface ContactAgentFormProps {
   onSubmitSuccess?: () => void;
   autoCloseDelayMs?: number;
+  inDialog?: boolean;
 }
 
 //regex to extract product id from the url
@@ -62,8 +63,11 @@ const extractProductId = (path: string | null | undefined): string | null => {
 const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
   onSubmitSuccess,
   autoCloseDelayMs = 3000,
+  inDialog = false,
 }) => {
   const pathname = usePathname();
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
 
   const [agentDetails, setAgentDetails] = useState<AgentDetails[]>([]);
   const [serviceLists, setServiceLists] = useState<ServiceData[]>([]);
@@ -196,6 +200,9 @@ const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitError(false);
 
     const finalAddress = productAddress
       ? `${formData.address} - [${productAddress}]`
@@ -206,7 +213,6 @@ const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
       address: finalAddress,
     };
 
-    console.log("Form Data:", payload); // Debug log
     try {
       const response = await fetch(`${BASE_URL}/Lead/CreateLead`, {
         method: "POST",
@@ -225,18 +231,22 @@ const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
           closeSuccessModal();
         }, autoCloseDelayMs);
       } else {
-        console.error("Failed to create customer lead");
+        setSubmitError(true);
       }
-    } catch (error) {
-      console.error("Error creating customer lead:", error);
+    } catch {
+      setSubmitError(true);
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="m-5 ">
-      <h1 className={`text-2xl font-bold mb-5 `}>Contact Agent</h1>
-      <hr />
-      <form className="flex flex-col gap-6 mt-10" onSubmit={handleSubmit}>
+    <div className={inDialog ? undefined : "m-5"}>
+      {!inDialog && <><h1 className="mb-5 text-2xl font-bold">Contact Agent</h1><hr /></>}
+      <form
+        className={inDialog ? "flex flex-col gap-4" : "mt-10 flex flex-col gap-6"}
+        onSubmit={handleSubmit}
+      >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 ">
           <div>
             <Label htmlFor="firstName" value="First Name" />
@@ -339,23 +349,25 @@ const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-col mt-6">
+        <div className={inDialog ? "flex flex-col" : "mt-6 flex flex-col"}>
           <Label htmlFor="queryMessgae" value="Your Message" />
           <Textarea
             id="queryMessgae"
-            placeholder="Leave a comment..."
-            rows={4}
+            placeholder={inDialog ? "How can we help?" : "Leave a comment..."}
+            rows={inDialog ? 3 : 4}
             value={formData.queryMessgae}
             onChange={handleInputChange}
           />
         </div>
 
+        {submitError && <p role="alert" className="text-sm text-red-700">Couldn’t send your enquiry. Please try again.</p>}
         <Button
-          style={{ backgroundColor: "#F27423" }}
+          style={{ backgroundColor: inDialog ? "var(--mero-logo-orange)" : "#F27423", color: inDialog ? "#102d32" : undefined }}
           type="submit"
-          className="mt-6 self-center w-full"
+          disabled={submitting}
+          className={inDialog ? "w-full font-bold sm:ml-auto sm:w-auto" : "mt-6 w-full self-center"}
         >
-          Submit
+          {submitting ? "Sending…" : inDialog ? "Send enquiry" : "Submit"}
         </Button>
       </form>
 

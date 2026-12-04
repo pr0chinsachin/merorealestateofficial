@@ -5,6 +5,7 @@ import { useState } from "react";
 import ContactAgentForm from "../contactAgentForm/AgentForm";
 import contact from "../../public/contactagent.svg";
 import Image from "next/image";
+import styles from "./contactModal.module.css";
 
 function ContactToggle() {
   const [openModal, setOpenModal] = useState(false);
@@ -36,14 +37,20 @@ function ContactToggle() {
       <Modal
         dismissible
         show={openModal}
-        size="7xl"
+        size="3xl"
         onClose={onCloseModal}
-        popup
+        theme={{ content: { inner: styles.panel } }}
         style={{ zIndex: 100000 }}
       >
-        <Modal.Header />
-        <Modal.Body>
-          <ContactAgentForm onSubmitSuccess={handleFormSubmitSuccess} />
+        <Modal.Header
+          as="h2"
+          className={styles.header}
+          theme={{ title: styles.title, close: { base: styles.close } }}
+        >
+          Contact an agent
+        </Modal.Header>
+        <Modal.Body className={styles.body}>
+          <ContactAgentForm onSubmitSuccess={handleFormSubmitSuccess} inDialog />
         </Modal.Body>
       </Modal>
     </>
