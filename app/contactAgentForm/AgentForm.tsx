@@ -10,6 +10,7 @@ import {
   Select,
   Modal,
 } from "flowbite-react";
+import styles from "./appointment.module.css";
 import BASE_URL from "../urlConfig/urlConfig";
 
 interface CustomerLead {
@@ -48,6 +49,7 @@ interface ContactAgentFormProps {
   onSubmitSuccess?: () => void;
   autoCloseDelayMs?: number;
   inDialog?: boolean;
+  appointment?: boolean;
 }
 
 //regex to extract product id from the url
@@ -64,7 +66,9 @@ const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
   onSubmitSuccess,
   autoCloseDelayMs = 3000,
   inDialog = false,
+  appointment = false,
 }) => {
+  const embedded = inDialog || appointment;
   const pathname = usePathname();
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(false);
@@ -211,6 +215,7 @@ const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
     const payload: CustomerLead = {
       ...formData,
       address: finalAddress,
+      queryMessgae: appointment ? `${formData.queryMessgae}\n\n-Book an Appointment form` : formData.queryMessgae,
     };
 
     try {
@@ -241,10 +246,10 @@ const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
   };
 
   return (
-    <div className={inDialog ? undefined : "m-5"}>
-      {!inDialog && <><h1 className="mb-5 text-2xl font-bold">Contact Agent</h1><hr /></>}
+    <div className={embedded ? undefined : "m-5"}>
+      {!embedded && <><h1 className="mb-5 text-2xl font-bold">Contact Agent</h1><hr /></>}
       <form
-        className={inDialog ? "flex flex-col gap-4" : "mt-10 flex flex-col gap-6"}
+        className={embedded ? styles.form : "mt-10 flex flex-col gap-6"}
         onSubmit={handleSubmit}
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 ">
@@ -306,6 +311,7 @@ const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
             <Label htmlFor="property" value="Property" />
             <Select
               id="property"
+              required={appointment}
               value={formData.property}
               onChange={handleInputChange}
             >
@@ -320,6 +326,7 @@ const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
             <Label htmlFor="category" value="Category" />
             <Select
               id="category"
+              required={appointment}
               value={formData.category}
               onChange={handleInputChange}
             >
@@ -336,6 +343,7 @@ const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
             <Label htmlFor="agent" value="Select Agent" />
             <Select
               id="agent"
+              required={appointment}
               value={formData.agent}
               onChange={handleInputChange}
             >
@@ -349,12 +357,13 @@ const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
           </div>
         </div>
 
-        <div className={inDialog ? "flex flex-col" : "mt-6 flex flex-col"}>
+        <div className={embedded ? "flex flex-col" : "mt-6 flex flex-col"}>
           <Label htmlFor="queryMessgae" value="Your Message" />
           <Textarea
             id="queryMessgae"
-            placeholder={inDialog ? "How can we help?" : "Leave a comment..."}
-            rows={inDialog ? 3 : 4}
+            required={appointment}
+            placeholder={appointment ? "Tell us how we can help and include the property address if relevant." : inDialog ? "How can we help?" : "Leave a comment..."}
+            rows={embedded ? 3 : 4}
             value={formData.queryMessgae}
             onChange={handleInputChange}
           />
@@ -362,12 +371,12 @@ const ContactAgentForm: React.FC<ContactAgentFormProps> = ({
 
         {submitError && <p role="alert" className="text-sm text-red-700">Couldn’t send your enquiry. Please try again.</p>}
         <Button
-          style={{ backgroundColor: inDialog ? "var(--mero-logo-orange)" : "#F27423", color: inDialog ? "#102d32" : undefined }}
+          style={{ backgroundColor: embedded ? "var(--mero-logo-orange)" : "#F27423", color: embedded ? "#102d32" : undefined }}
           type="submit"
           disabled={submitting}
-          className={inDialog ? "w-full font-bold sm:ml-auto sm:w-auto" : "mt-6 w-full self-center"}
+          className={embedded ? "w-full font-bold sm:ml-auto sm:w-auto" : "mt-6 w-full self-center"}
         >
-          {submitting ? "Sending…" : inDialog ? "Send enquiry" : "Submit"}
+          {submitting ? "Sending…" : appointment ? "Request appointment" : inDialog ? "Send enquiry" : "Submit"}
         </Button>
       </form>
 
