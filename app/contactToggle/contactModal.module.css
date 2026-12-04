@@ -31,6 +31,3 @@
 .close:hover { background: #ffffff24; }
 
 .body { min-height: 0; overflow-y: auto; padding: clamp(1rem, 4vw, 1.75rem); color: #083a47; }
-.body form label { display: block; margin-bottom: 0.3rem; color: #083a47; font-weight: 650; }
-.body form :is(input, select, textarea) { border-color: #b7d2d8; background-color: #fff; color: #083a47; }
-.body form :is(input, select, textarea):focus { border-color: #0c6172; }
