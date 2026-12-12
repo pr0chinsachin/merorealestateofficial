@@ -25,7 +25,7 @@ import { FaCarAlt, FaBath } from "react-icons/fa";
 import { MdDashboard } from "react-icons/md";
 import Image from "next/image";
 import BASE_URL from "../../../../urlConfig/urlConfig";
-import SERVER_URL from "../../../../urlConfig/serverUrl";
+import mediaUrl from "../../../../urlConfig/mediaUrl";
 import Style from "./hostlist.module.css";
 import ContactAgentForm from "../../../../contactAgentForm/AgentForm";
 import PhotoSwipeLightbox from "photoswipe/lightbox";
@@ -273,11 +273,11 @@ const HotlistByIdView: React.FC<UpdateHotlistById> = ({ params }) => {
 
   const allImages = [
     {
-      src: `${SERVER_URL}${productData.thumbnailImgPath}`,
+      src: (mediaUrl(productData.thumbnailImgPath) ?? "/logo.png"),
       name: productData.productName,
     },
     ...productData.images.map((img) => ({
-      src: `${SERVER_URL}${img.filePath.replace(/~/g, "")}`,
+      src: (mediaUrl(img.filePath) ?? "/logo.png"),
       name: img.name,
     })),
   ];
@@ -674,9 +674,9 @@ const HotlistByIdView: React.FC<UpdateHotlistById> = ({ params }) => {
                 {productData.propertyStatusValue === "Buy" &&
                   productData.images.length > 0 && (
                     <Image
-                      src={`${SERVER_URL}${productData.images[
+                      src={mediaUrl(productData.images[
                         productData.images.length - 1
-                      ].filePath.replace(/~/g, "")}`}
+                      ].filePath) ?? "/logo.png"}
                       alt={productData.productName}
                       width={800}
                       height={300}
@@ -765,9 +765,9 @@ const HotlistByIdView: React.FC<UpdateHotlistById> = ({ params }) => {
                   {productData.propertyStatusValue === "Buy" &&
                     productData.images.length > 0 && (
                       <Image
-                        src={`${SERVER_URL}${productData.images[
+                        src={mediaUrl(productData.images[
                           productData.images.length - 1
-                        ].filePath.replace(/~/g, "")}`}
+                        ].filePath) ?? "/logo.png"}
                         alt={productData.productName}
                         width={800}
                         height={300}

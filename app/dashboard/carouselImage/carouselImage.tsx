@@ -5,7 +5,7 @@ import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import BASE_URL from "../../urlConfig/urlConfig";
-import SERVER_URL from "../../urlConfig/serverUrl";
+import mediaUrl from "../../urlConfig/mediaUrl";
 import fallback from "./featured-home.webp";
 import styles from "../home.module.css";
 
@@ -54,7 +54,7 @@ export default function CarouselImage() {
   const images = slides.map((slide) => (
     <div key={slide.id} className={styles.slide}>
       <Image
-        src={`${SERVER_URL}${slide.imagePath?.replace(/~/g, "")}`}
+        src={mediaUrl(slide.imagePath) ?? "/logo.png"}
         alt={slide.caruoselDescription || slide.caruoselTitle || "Mero Real Estate featured image"}
         fill
         sizes="(min-width: 768px) 40vw, 100vw"

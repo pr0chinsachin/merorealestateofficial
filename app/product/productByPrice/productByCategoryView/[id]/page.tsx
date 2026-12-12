@@ -12,7 +12,7 @@ import {
 import { MdDashboard } from "react-icons/md";
 import Image from "next/image";
 import BASE_URL from "../../../../urlConfig/urlConfig";
-import SERVER_URL from "../../../../urlConfig/serverUrl";
+import mediaUrl from "../../../../urlConfig/mediaUrl";
 import Style from "./productByCateoryView.module.css";
 import ContactAgentForm from "../../../../contactAgentForm/AgentForm";
 
@@ -200,7 +200,7 @@ const ProductByCategoryView: React.FC<UpdateProductByCategroy> = ({
             <div className="main_view mb-4 w-full flex justify-center">
               {imageLoading && <Spinner size="xl" />}
               <Image
-                src={`${SERVER_URL}${productData.thumbnailImgPath}`}
+                src={mediaUrl(productData.thumbnailImgPath) ?? "/logo.png"}
                 alt={productData.productName}
                 width={800}
                 height={600}
@@ -217,7 +217,7 @@ const ProductByCategoryView: React.FC<UpdateProductByCategroy> = ({
                 <Image
                   key={index}
                   src={
-                    new URL(image.filePath.replace(/~/g, ""), SERVER_URL).href
+                    mediaUrl(image.filePath) ?? "/logo.png"
                   }
                   className="cursor-pointer rounded-lg"
                   onClick={() => changeImage(image.filePath.replace(/~/g, ""))}
