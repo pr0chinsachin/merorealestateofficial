@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import fallback from "../../../../public/noavatar.png";
 import BASE_URL from "../../../urlConfig/urlConfig";
-import SERVER_URL from "../../../urlConfig/serverUrl";
+import agentPhotoUrl from "../../agentPhotoUrl";
 import styles from "./profile.module.css";
 
 interface AgentData {
@@ -112,7 +112,7 @@ function Profile({ id }: { id: string }) {
     { label: "Facebook", href: webLink(agent?.fbLink) },
     { label: "LinkedIn", href: webLink(agent?.linkedInLink) },
   ].filter((link): link is { label: string; href: string } => link.href !== null);
-  const portrait = agent?.agentImgPath?.trim().replace(/^~/, "");
+  const portrait = agentPhotoUrl(agent?.agentImgPath);
 
   return (
     <div className={styles.page}>
@@ -129,7 +129,7 @@ function Profile({ id }: { id: string }) {
           <>
             <div className={styles.hero}>
               <Image
-                src={portrait && !imageFailed ? `${SERVER_URL}${portrait}` : fallback}
+                src={portrait && !imageFailed ? portrait : fallback}
                 alt=""
                 width={148}
                 height={148}
