@@ -22,7 +22,7 @@ import { FaCarAlt, FaBath } from "react-icons/fa";
 import { MdDashboard } from "react-icons/md";
 import Image from "next/image";
 import BASE_URL from "../../../../../../urlConfig/urlConfig";
-import SERVER_URL from "../../../../../../urlConfig/serverUrl";
+import mediaUrl from "../../../../../../urlConfig/mediaUrl";
 import Style from "./serviceWiseProduct.module.css";
 import ContactAgentForm from "../../../../../../contactAgentForm/AgentForm";
 import { PhotoProvider, PhotoView } from "react-photo-view";
@@ -483,10 +483,10 @@ const ProductByIdView: React.FC<UpdateProductById> = ({ params }) => {
                 }}
               >
                 <PhotoView
-                  src={`${SERVER_URL}${productData.thumbnailImgPath}`} // Ensure the URL is correct
+                  src={mediaUrl(productData.thumbnailImgPath) ?? "/logo.png"} // Ensure the URL is correct
                 >
                   <Image
-                    src={`${SERVER_URL}${productData.thumbnailImgPath}`}
+                    src={mediaUrl(productData.thumbnailImgPath) ?? "/logo.png"}
                     alt={productData.productName}
                     width={800}
                     height={600}
@@ -503,13 +503,13 @@ const ProductByIdView: React.FC<UpdateProductById> = ({ params }) => {
                     <div>
                       <PhotoView
                         key={index}
-                        src={`${SERVER_URL}${item.filePath.replace(/~/g, "")}`} // Ensure the URL is correct
+                        src={mediaUrl(item.filePath) ?? "/logo.png"} // Ensure the URL is correct
                       >
                         <img
-                          src={`${SERVER_URL}${item.filePath.replace(
+                          src={mediaUrl(item.filePath.replace(
                             /~/g,
                             "",
-                          )}`}
+                          )) ?? "/logo.png"}
                           alt={item.name}
                           style={{ width: "100px", cursor: "pointer" }} // Adjust the width if needed
                         />
@@ -563,9 +563,9 @@ const ProductByIdView: React.FC<UpdateProductById> = ({ params }) => {
                   productData.images.length > 0 && (
                     <div>
                       <Image
-                        src={`${SERVER_URL}${productData.images[
+                        src={mediaUrl(productData.images[
                           productData.images.length - 1
-                        ].filePath.replace(/~/g, "")}`}
+                        ].filePath) ?? "/logo.png"}
                         alt={productData.productName}
                         width={800}
                         height={300}
@@ -822,9 +822,9 @@ const ProductByIdView: React.FC<UpdateProductById> = ({ params }) => {
                     productData.images.length > 0 && (
                       <div>
                         <Image
-                          src={`${SERVER_URL}${productData.images[
+                          src={mediaUrl(productData.images[
                             productData.images.length - 1
-                          ].filePath.replace(/~/g, "")}`}
+                          ].filePath) ?? "/logo.png"}
                           alt={productData.productName}
                           width={800}
                           height={300}

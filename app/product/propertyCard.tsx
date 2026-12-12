@@ -4,7 +4,7 @@ import car from "../../public/car.svg";
 import bath from "../../public/bathtub-bold-bathroom.svg";
 import bed from "../../public/bed-bedroom-alt.svg";
 import logo from "../../public/logo.png";
-import SERVER_URL from "../urlConfig/serverUrl";
+import mediaUrl from "../urlConfig/mediaUrl";
 import styles from "./listing.module.css";
 
 export interface Listing {
@@ -65,7 +65,7 @@ export default function PropertyCard({
     <Link href={`/product/hotlistproduct/hotlistProductView/${listing.id}`} className={styles.card}>
       <div className={styles.cardMedia}>
         <Image
-          src={listing.thumbnailImgPath ? `${SERVER_URL}${listing.thumbnailImgPath.replace(/~/g, "")}` : logo}
+          src={listing.thumbnailImgPath ? (mediaUrl(listing.thumbnailImgPath) ?? "/logo.png") : logo}
           alt=""
           fill
           unoptimized={Boolean(listing.thumbnailImgPath)}

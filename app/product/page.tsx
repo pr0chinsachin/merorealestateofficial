@@ -8,7 +8,7 @@ import carIcon from "../../public/car.svg";
 import Bathroom from "../../public/bathtub-bold-bathroom.svg";
 import Bedroom from "../../public/bed-bedroom-alt.svg";
 import BASE_URL from "../urlConfig/urlConfig";
-import SERVER_URL from "../urlConfig/serverUrl";
+import mediaUrl from "../urlConfig/mediaUrl";
 import Link from "next/link";
 
 interface ProductList {
@@ -46,7 +46,7 @@ const ProductByPrice: React.FC = () => {
           const data: ProductList[] = await response.json();
           const processedData = data.map((product) => ({
             ...product,
-            thumbnailImgPath: product.thumbnailImgPath.replace(/~/g, ""),
+            thumbnailImgPath: product.thumbnailImgPath,
           }));
           setProductsByPrice(processedData);
           setIsLoading(false);
@@ -116,7 +116,7 @@ const ProductByPrice: React.FC = () => {
                     href={`product/hotlistproduct/hotlistProductView/${product.id}`}
                   >
                     <Card
-                      imgSrc={`${SERVER_URL}${product.thumbnailImgPath}`}
+                      imgSrc={mediaUrl(product.thumbnailImgPath) ?? "/logo.png"}
                       className="w-full max-w-lg"
                     >
                       <h3 className="text-sm text-gray-700 mb-2">

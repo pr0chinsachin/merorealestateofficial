@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import BASE_URL from "../urlConfig/urlConfig";
-import agentPhotoUrl from "./agentPhotoUrl";
+import mediaUrl from "../urlConfig/mediaUrl";
 import Link from "next/link";
 import { Spinner } from "flowbite-react";
 import Slider from "react-slick";
@@ -46,7 +46,7 @@ const Agent = () => {
         const data: AgentDetails[] = await response.json();
         setAgentDetails(data.map((agent) => ({
           ...agent,
-          agentImgPath: agentPhotoUrl(agent.agentImgPath),
+          agentImgPath: mediaUrl(agent.agentImgPath),
         })));
         setIsLoading(false);
         setError(null);

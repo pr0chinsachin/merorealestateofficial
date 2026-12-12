@@ -28,7 +28,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./property.module.css";
 import BASE_URL from "../../../../urlConfig/urlConfig";
-import SERVER_URL from "../../../../urlConfig/serverUrl";
+import uploadedImageUrl from "../../../../urlConfig/mediaUrl";
 import PhotoSwipeLightbox from "photoswipe/lightbox";
 //@ts-ignore
 import "photoswipe/style.css";
@@ -259,11 +259,11 @@ const HotlistByIdView: React.FC<UpdateHotlistById> = ({ params }) => {
   // can be used as a dependency for the floor plan's zoom lightbox effect.
   const floorplanImage = findFloorplanImage(productData.images);
   const floorPlanSrc: string | null = floorplanImage
-    ? `${SERVER_URL}${floorplanImage.filePath.replace(/~/g, "")}`
+    ? (uploadedImageUrl(floorplanImage.filePath) ?? "/logo.png")
     : productData.propertyStatusValue === "Buy" && productData.images.length > 0
-      ? `${SERVER_URL}${productData.images[
+      ? (uploadedImageUrl(productData.images[
           productData.images.length - 1
-        ].filePath.replace(/~/g, "")}`
+        ].filePath) ?? "/logo.png")
       : null;
 
   // for application request
@@ -476,9 +476,9 @@ const HotlistByIdView: React.FC<UpdateHotlistById> = ({ params }) => {
     : productData.images;
 
   const images = [
-    ...(productData.thumbnailImgPath ? [{ src: `${SERVER_URL}${productData.thumbnailImgPath}`, name: productData.productName }] : []),
+    ...(productData.thumbnailImgPath ? [{ src: (uploadedImageUrl(productData.thumbnailImgPath) ?? "/logo.png"), name: productData.productName }] : []),
     ...galleryImages.map((image) => ({
-      src: `${SERVER_URL}${image.filePath.replace(/~/g, "")}`,
+      src: (uploadedImageUrl(image.filePath) ?? "/logo.png"),
       name: image.name,
     })),
   ];
