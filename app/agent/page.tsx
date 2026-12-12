@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import BASE_URL from "../urlConfig/urlConfig";
-import SERVER_URL from "../urlConfig/serverUrl";
+import agentPhotoUrl from "./agentPhotoUrl";
 import Link from "next/link";
 import { Spinner } from "flowbite-react";
 import Slider from "react-slick";
@@ -44,13 +44,10 @@ const Agent = () => {
       const response = await fetch(`${BASE_URL}/Agent/AgentsList`);
       if (response.ok) {
         const data: AgentDetails[] = await response.json();
-        const processedData = data.map((agent) => ({
+        setAgentDetails(data.map((agent) => ({
           ...agent,
-          agentImgPath: agent.agentImgPath
-            ? agent.agentImgPath.replace(/~/g, "")
-            : null,
-        }));
-        setAgentDetails(processedData);
+          agentImgPath: agentPhotoUrl(agent.agentImgPath),
+        })));
         setIsLoading(false);
         setError(null);
       } else {
@@ -90,7 +87,7 @@ const Agent = () => {
                     <Link href={`/agent/agentViewDetails/${agent.id}`} className={styles.profile}>
                       <div className={styles.portrait}>
                         <Image
-                          src={agent.agentImgPath ? `${SERVER_URL}${agent.agentImgPath}` : logo}
+                          src={agent.agentImgPath ? agent.agentImgPath : logo}
                           className={agent.agentImgPath ? styles.photo : styles.placeholder}
                           alt=""
                           fill
