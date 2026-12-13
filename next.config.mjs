@@ -1,5 +1,16 @@
 export default {
   reactStrictMode: false,
+  async headers() {
+    return ["/search/results", "/contactAgentForm", "/contactToggle", "/footer", "/header"].map((source) => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+    }));
+  },
+  async redirects() {
+    return [
+      { source: "/dashboard", destination: "/", permanent: true },
+    ];
+  },
   images: {
     domains: [
       "localhost",

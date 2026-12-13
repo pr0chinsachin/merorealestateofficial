@@ -5,12 +5,14 @@ import Footer from "./footer/footer";
 import Header from "./header/header";
 import ContactToggle from "./contactToggle/page";
 import { Suspense } from "react";
+import { jsonLd, siteDescription, siteName, siteUrl } from "./seo";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Mero Real Estate ",
-  description: "A complete real estate solution",
+  description: siteDescription,
+  metadataBase: siteUrl,
+  title: { default: "Mero Real Estate | South Australia", template: "%s | Mero Real Estate" },
 };
 
 export default function RootLayout({
@@ -19,8 +21,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en-AU">
       <body className={inter.className}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({
+          "@context": "https://schema.org",
+          "@type": "RealEstateAgent",
+          "@id": new URL("/#agency", siteUrl).href,
+          name: siteName,
+          url: siteUrl.href,
+          logo: new URL("/logo.png", siteUrl).href,
+          description: siteDescription,
+          telephone: "+61 415 765 234",
+          email: "info@merorealestate.com.au",
+          areaServed: { "@type": "AdministrativeArea", name: "South Australia" },
+        }) }} />
         <div className="flex flex-col min-h-screen">
           <Header />
           <Suspense>
