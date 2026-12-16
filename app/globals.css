@@ -4,6 +4,7 @@
 
 :root {
   --mero-logo-orange: #f07323;
+  --mero-accent-text: #a8400b;
   --mero-contact-orange: #f27423;
 }
 
@@ -16,3 +17,5 @@ body {
 #noBorder {
   --tw-ring-color: none !important;
 }
+
+.slick-slider .slick-arrow { width: 24px; height: 24px; }

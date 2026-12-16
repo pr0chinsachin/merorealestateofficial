@@ -8,6 +8,12 @@ export default {
   },
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.merorealestate.com.au" }],
+        destination: "https://merorealestate.com.au/:path*",
+        permanent: true,
+      },
       { source: "/dashboard", destination: "/", permanent: true },
     ];
   },

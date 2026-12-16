@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { propertyPath } from "@/app/seo";
+import { propertyCanonical } from "@/app/seo";
 
-export function generateMetadata({ params }: { params: { id: string } }) {
-  return { alternates: { canonical: propertyPath(params.id) } };
+export async function generateMetadata({ params }: { params: { id: string } }) {
+  return { alternates: { canonical: await propertyCanonical(params.id) } };
 }
 
 export default function Layout({ children }: { children: ReactNode }) {

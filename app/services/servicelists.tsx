@@ -7,7 +7,7 @@ import Link from "next/link";
 import BASE_URL from "../urlConfig/urlConfig";
 import styles from "./serviceLists.module.css";
 
-interface ServiceData {
+export interface ServiceData {
   id: string;
   categoryTitle: string;
   status: boolean;
@@ -16,15 +16,16 @@ interface ServiceData {
 const services = {
   buy: { Icon: HomeIcon, description: "Find your next home" },
   rent: { Icon: KeyIcon, description: "Explore available rentals" },
-  sale: { Icon: TagIcon, description: "Get support selling your property" },
-  "house / land": { Icon: MapIcon, description: "Explore houses and land" },
+  sale: { title: "Sell", Icon: TagIcon, description: "Get support selling your property" },
+  "house / land": { title: "House & Land Packages", Icon: MapIcon, description: "Explore houses and land" },
 };
 
-export default function ServiceLists() {
-  const [serviceList, setServiceList] = useState<ServiceData[]>([]);
-  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+export default function ServiceLists({ initialServices }: { initialServices?: ServiceData[] } = {}) {
+  const [serviceList, setServiceList] = useState<ServiceData[]>(initialServices ?? []);
+  const [state, setState] = useState<"loading" | "ready" | "error">(initialServices ? "ready" : "loading");
 
   useEffect(() => {
+    if (initialServices) return;
     const controller = new AbortController();
 
     async function loadServices() {
@@ -41,7 +42,7 @@ export default function ServiceLists() {
 
     loadServices();
     return () => controller.abort();
-  }, []);
+  }, [initialServices]);
 
   return (
     <div className={styles.background}>
@@ -59,7 +60,7 @@ export default function ServiceLists() {
                 <Link key={id} className={styles.card} href={`/services/serviceWiseProduct/${encodeURIComponent(categoryTitle)}/${id}`}>
                   <span className={styles.icon}><Icon aria-hidden="true" /></span>
                   <div>
-                    <h3>{categoryTitle}</h3>
+                    <h3>{service && "title" in service ? service.title : categoryTitle}</h3>
                     {service && <p>{service.description}</p>}
                   </div>
                 </Link>
@@ -67,6 +68,7 @@ export default function ServiceLists() {
             })}
           </div>
         )}
+        <Link className="mt-6 inline-block underline" href="/property-management">Property management</Link>
       </div>
     </div>
   );

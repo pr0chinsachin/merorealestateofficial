@@ -11,11 +11,11 @@ const PrivacyPolicy = () => {
             <hr />
             <div className="px-4">
                 <p>
-                Mero Real Estate Partnership and its related bodies corporate (we, our, us) recognize the importance of protecting the privacy and the rights of individuals in relation to their personal information. This document is our privacy policy and it tells you how we collect and manage your personal information.
+                Mero Real Estate (we, our, us) recognise the importance of protecting the privacy and the rights of individuals in relation to their personal information. This document is our privacy policy and it tells you how we collect and manage your personal information.
                 </p>
               <h2 className="text-xl font-bold mt-6">What is your personal information?</h2>
               <p>
-                Personal information refers to information that can identify you, such as your name, address, email, telephone number, etc. Under the Privacy Act 1998 (Cth), it includes any data that makes you reasonably identifiable.
+                Personal information refers to information that can identify you, such as your name, address, email, telephone number, etc. Under the Privacy Act 1988 (Cth), it includes any data that makes you reasonably identifiable.
               </p>
 
               <h2 className="text-xl font-bold mt-6">What personal information do we collect and hold?</h2>
@@ -35,12 +35,12 @@ const PrivacyPolicy = () => {
 
               <h2 className="text-xl font-bold mt-6">What happens if we can’t collect your personal information?</h2>
               <p>
-                If you do not provide your personal information, we may not be able to deliver certain services or personalize your experience with our website.
+                If you do not provide your personal information, we may not be able to deliver certain services or personalise your experience with our website.
               </p>
 
               <h2 className="text-xl font-bold mt-6">For what purposes do we collect, hold, use, and disclose your personal information?</h2>
               <p>
-                We collect personal information to provide services, answer inquiries, process transactions, update records, and comply with legal requirements.
+                We collect personal information to provide services, answer enquiries, process transactions, update records, and comply with legal requirements.
               </p>
 
               <h2 className="text-xl font-bold mt-6">To whom may we disclose your information?</h2>

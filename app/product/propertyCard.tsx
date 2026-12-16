@@ -5,6 +5,7 @@ import bath from "../../public/bathtub-bold-bathroom.svg";
 import bed from "../../public/bed-bedroom-alt.svg";
 import logo from "../../public/logo.png";
 import mediaUrl from "../urlConfig/mediaUrl";
+import { formatPropertyAddress, propertyPath } from "./property-links";
 import styles from "./listing.module.css";
 
 export interface Listing {
@@ -62,7 +63,7 @@ export default function PropertyCard({
     { icon: car, label: "Car spaces", count: listing.parkingCount },
   ];
   return (
-    <Link href={`/product/hotlistproduct/hotlistProductView/${listing.id}`} className={styles.card}>
+    <Link href={propertyPath(listing.id, formatPropertyAddress(listing.productName))} className={styles.card}>
       <div className={styles.cardMedia}>
         <Image
           src={listing.thumbnailImgPath ? (mediaUrl(listing.thumbnailImgPath) ?? "/logo.png") : logo}
@@ -74,7 +75,7 @@ export default function PropertyCard({
         />
       </div>
       <div className={styles.cardBody}>
-        <h3>{highlight(listing.productName, searchTerm)}</h3>
+        <h3>{highlight(formatPropertyAddress(listing.productName), searchTerm)}</h3>
         <div className={styles.priceRow}>
           <p className={styles.price}>
             {showStartingPrice && listing.price > 0 && listing.propertyStatusValue === "Buy" && (

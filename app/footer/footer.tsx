@@ -77,18 +77,9 @@ const FooterSection = () => {
             </div>
 
             <FooterLinkGroup className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-end">
-              <Link href="/contact" className="text-white hover:text-cyan-300">
-                Contact
-              </Link>
-              <Link href="/about" className="text-white hover:text-cyan-300">
-                About
-              </Link>
-              <Link
-                href="/privacypolicy"
-                className="text-white hover:text-cyan-300"
-              >
-                Privacy Policy
-              </Link>
+              <li><Link href="/contact" className="text-white hover:text-cyan-300">Contact</Link></li>
+              <li><Link href="/about" className="text-white hover:text-cyan-300">About</Link></li>
+              <li><Link href="/privacypolicy" className="text-white hover:text-cyan-300">Privacy Policy</Link></li>
             </FooterLinkGroup>
           </div>
         </div>

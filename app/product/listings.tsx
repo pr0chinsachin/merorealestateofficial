@@ -8,7 +8,9 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import BASE_URL from "../urlConfig/urlConfig";
+import { formatPropertyAddress } from "./property-links";
 import PropertyCard, { type Listing } from "./propertyCard";
+import useCarouselFocus from "../use-carousel-focus";
 import styles from "./listing.module.css";
 
 const availableTabs = ["Buy", "Rent"] as const;
@@ -31,9 +33,10 @@ function fetchListings() {
   return pendingListings;
 }
 
-export default function Listings({ available = false }: { available?: boolean }) {
-  const [listings, setListings] = useState<Listing[]>([]);
-  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+export default function Listings({ available = false, initialListings }: { available?: boolean; initialListings?: Listing[] }) {
+  const carouselRef = useCarouselFocus();
+  const [listings, setListings] = useState<Listing[]>(initialListings ?? []);
+  const [state, setState] = useState<"loading" | "ready" | "error">(initialListings ? "ready" : "loading");
   const [selected, setSelected] = useState<string | null>(available ? null : "Sold");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
@@ -41,6 +44,7 @@ export default function Listings({ available = false }: { available?: boolean })
   const title = available ? "Buy and Rent" : "Sold and Leased";
 
   useEffect(() => {
+    if (initialListings) return;
     let mounted = true;
 
     fetchListings()
@@ -54,14 +58,14 @@ export default function Listings({ available = false }: { available?: boolean })
       });
 
     return () => { mounted = false; };
-  }, []);
+  }, [initialListings]);
 
   const term = query.trim().toLowerCase();
   const filtered = listings.filter((listing) => {
     const status = listing.propertyStatusValue;
     const group = status === "UnderManagement" ? "Leased" : status;
     const matchesStatus = selected ? selected === group : tabs.some((tab) => tab === group);
-    const matchesQuery = listing.productName.toLowerCase().includes(term) ||
+    const matchesQuery = (listing.productName.toLowerCase().includes(term) || formatPropertyAddress(listing.productName).toLowerCase().includes(term)) ||
       (available && (status.toLowerCase().includes(term) || String(listing.price).includes(term)));
     return matchesStatus && matchesQuery;
   });
@@ -74,7 +78,7 @@ export default function Listings({ available = false }: { available?: boolean })
   }
 
   return (
-    <div className={`${styles.listings} ${available ? styles.available : styles.completed}`}>
+    <div ref={carouselRef} className={`${styles.listings} ${available ? styles.available : styles.completed}`}>
       <div className={styles.heading}>
         <div>
           <h2>{title}</h2>

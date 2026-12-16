@@ -8,6 +8,7 @@ import carIcon from "../../public/car.svg";
 import Bathroom from "../../public/bathtub-bold-bathroom.svg";
 import Bedroom from "../../public/bed-bedroom-alt.svg";
 import BASE_URL from "../urlConfig/urlConfig";
+import { formatPropertyAddress, propertyPath } from "./property-links";
 import mediaUrl from "../urlConfig/mediaUrl";
 import Link from "next/link";
 
@@ -113,7 +114,7 @@ const ProductByPrice: React.FC = () => {
               .map((product) => (
                 <div key={product.id} className="group">
                   <Link
-                    href={`product/hotlistproduct/hotlistProductView/${product.id}`}
+                    href={propertyPath(product.id, formatPropertyAddress(product.productName))}
                   >
                     <Card
                       imgSrc={mediaUrl(product.thumbnailImgPath) ?? "/logo.png"}

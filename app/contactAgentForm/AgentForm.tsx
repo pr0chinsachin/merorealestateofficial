@@ -54,7 +54,7 @@ interface ContactAgentFormProps {
 
 //regex to extract product id from the url
 const PRODUCT_ID_REGEX =
-  /hotlistProductView\/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/;
+  /\/(?:hotlistProductView|properties)\/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/;
 
 const extractProductId = (path: string | null | undefined): string | null => {
   if (!path) return null;

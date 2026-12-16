@@ -9,7 +9,7 @@ import mediaUrl from "../../urlConfig/mediaUrl";
 import fallback from "./featured-home.webp";
 import styles from "../home.module.css";
 
-interface ImageData {
+export interface ImageData {
   id: string;
   imagePath: string | null;
   imageName: string;
@@ -19,10 +19,19 @@ interface ImageData {
   status: boolean;
 }
 
-export default function CarouselImage() {
-  const [slides, setSlides] = useState<ImageData[]>([]);
+function orderSlides(data: ImageData[]) {
+  const active = data.filter((slide) => slide.status && mediaUrl(slide.imagePath));
+  return [
+    ...active.filter((slide) => slide.caruoselTitle?.trim()),
+    ...active.filter((slide) => !slide.caruoselTitle?.trim()),
+  ];
+}
+
+export default function CarouselImage({ initialSlides }: { initialSlides?: ImageData[] }) {
+  const [slides, setSlides] = useState<ImageData[]>(() => orderSlides(initialSlides ?? []));
 
   useEffect(() => {
+    if (initialSlides) return;
     const controller = new AbortController();
 
     async function loadSlides() {
@@ -32,12 +41,7 @@ export default function CarouselImage() {
         });
         if (!response.ok) return;
         const data: ImageData[] = await response.json();
-        const active = data.filter((slide) => slide.status && slide.imagePath?.trim());
-        // Show property photography before promotional banners.
-        setSlides([
-          ...active.filter((slide) => slide.caruoselTitle?.trim()),
-          ...active.filter((slide) => !slide.caruoselTitle?.trim()),
-        ]);
+        setSlides(orderSlides(data));
       } catch {
         // Keep the bundled photo visible when featured images are unavailable.
       }
@@ -45,18 +49,19 @@ export default function CarouselImage() {
 
     loadSlides();
     return () => controller.abort();
-  }, []);
+  }, [initialSlides]);
 
   if (!slides.length) {
-    return <Image src={fallback} alt="" fill unoptimized sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />;
+    return <Image src={fallback} alt="" fill priority unoptimized sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />;
   }
 
-  const images = slides.map((slide) => (
+  const images = slides.map((slide, index) => (
     <div key={slide.id} className={styles.slide}>
       <Image
         src={mediaUrl(slide.imagePath) ?? "/logo.png"}
         alt={slide.caruoselDescription || slide.caruoselTitle || "Mero Real Estate featured image"}
         fill
+        priority={index === 0}
         sizes="(min-width: 768px) 40vw, 100vw"
         className={slide.caruoselTitle?.trim() ? "object-cover" : "object-contain"}
         unoptimized

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { agentPath, apiList, mainPages, propertyPath, servicePath, siteUrl } from "./seo";
 
+import { formatPropertyAddress } from "./product/property-links";
+
 // Generate on request so builds do not depend on live API availability.
 export const revalidate = 0;
 
@@ -27,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   Object.keys(mainPages).forEach((path) => add(path));
   properties.filter((row) => row.id && row.productName?.trim() && row.status && !row.deleted)
-    .forEach((row) => add(propertyPath(row.id), row.updatedDate));
+    .forEach((row) => add(propertyPath(row.id, formatPropertyAddress(row.productName)), row.updatedDate));
   agents.filter((row) => row.id && row.agentName?.trim() && row.status && !row.deleted)
     .forEach((row) => add(agentPath(row.id), row.updatedDate));
   services.filter((row) => row.id && row.categoryTitle?.trim() && row.status && !row.deleted)

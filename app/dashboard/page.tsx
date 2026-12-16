@@ -1,15 +1,37 @@
 import Image from "next/image";
 import { ArrowRightIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
 import founder from "./founder-portrait.webp";
-import CarouselImage from "./carouselImage/carouselImage";
-import Agent from "../agent/page";
-import ServiceLists from "../services/servicelists";
+import CarouselImage, { type ImageData } from "./carouselImage/carouselImage";
+import Agent, { type AgentDetails } from "../agent/agent-list";
+import ServiceLists, { type ServiceData } from "../services/servicelists";
 import Listings from "../product/listings";
-import ProductsByPrice from "../product/productByPrice/productByPrice";
+import type { Listing } from "../product/propertyCard";
+import { apiList } from "../seo";
 import Search from "../search/search";
 import styles from "./home.module.css";
 
-export default function Dashboard() {
+export const revalidate = 0;
+
+export default async function Dashboard() {
+  const [listings, agents, services, slides] = await Promise.all([
+    apiList<Listing>("Product/ProductList")
+      .then((rows) => rows.filter((row) => row.status).map(({
+        id, productName, price, thumbnailImgPath, roomCount, bathRoomCount, parkingCount, propertyStatusValue, status, updatedDate,
+      }) => ({
+        id, productName, price, thumbnailImgPath, roomCount, bathRoomCount, parkingCount, propertyStatusValue, status, updatedDate,
+      })))
+      .catch(() => undefined),
+    apiList<AgentDetails & { status: boolean; deleted: boolean }>("Agent/AgentsList")
+      .then((rows) => rows.filter((row) => row.status && !row.deleted)
+        .map(({ id, agentName, designation, agentImgPath }) => ({ id, agentName, designation, agentImgPath })))
+      .catch(() => undefined),
+    apiList<ServiceData>("MenuCategory/CategoryList").then((rows) => rows.filter((row) => row.status)).catch(() => undefined),
+    apiList<ImageData>("Caruosel/CaruoselList").catch(() => undefined),
+  ]);
+
+  const available = listings?.filter(({ propertyStatusValue }) => ["Buy", "Rent"].includes(propertyStatusValue));
+  const completed = listings?.filter(({ propertyStatusValue }) => ["Sold", "Leased", "UnderManagement"].includes(propertyStatusValue));
+
   return (
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="home-title">
@@ -38,7 +60,7 @@ export default function Dashboard() {
             </a>
           </div>
           <div className={styles.showcase}>
-            <CarouselImage />
+            <CarouselImage initialSlides={slides} />
           </div>
         </div>
       </section>
@@ -48,19 +70,19 @@ export default function Dashboard() {
       </section>
 
       <section aria-label="Our services">
-        <ServiceLists />
+        <ServiceLists initialServices={services} />
       </section>
 
       <section id="available-properties" className={styles.available} aria-label="Buy and rent">
-        <Listings available />
+        <Listings available initialListings={available} />
       </section>
 
       <section className={styles.completed} aria-label="Sold and leased">
-        <ProductsByPrice />
+        <Listings initialListings={completed} />
       </section>
 
       <section className={styles.team} aria-label="Meet our team">
-        <Agent />
+        <Agent initialAgents={agents} />
       </section>
     </div>
   );
