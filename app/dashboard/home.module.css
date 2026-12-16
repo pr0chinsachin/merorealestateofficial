@@ -130,3 +130,10 @@
   .portrait { display: block; }
   .showcase { align-self: stretch; height: auto; min-height: clamp(21rem, 30vw, 29rem); }
 }
+
+.showcase :global([data-testid="carousel-indicator"]) {
+  width: 24px;
+  height: 24px;
+  padding: 6px;
+  background-clip: content-box;
+}
